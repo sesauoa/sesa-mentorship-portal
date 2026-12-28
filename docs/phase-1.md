@@ -51,8 +51,8 @@ Asking a question already works from start to finish, so copy how `src/app/(port
 
 ### Content, no coding needed
 
-| Ticket                                | Size  | Where to start                            |
-| ------------------------------------- | ----- | ----------------------------------------- |
-| Mentee and mentor guides              | Small | Replaces the text in `/guide`.            |
-| FAQs                                  | Small | Replaces the text in `/faqs`.             |
-| Write 10–15 real first-year questions | Small | So the board isn't empty on launch night. |
+| Ticket                                 | Size  | Where to start                            |
+| -------------------------------------- | ----- | ----------------------------------------- |
+| Mentee and mentor guides               | Small | Replaces the text in `/guide`.            |
+| FAQs                                   | Small | Replaces the text in `/faqs`.             |
+| Write 10–15 real second-year questions | Small | So the board isn't empty on launch night. |

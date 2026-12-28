@@ -19,10 +19,10 @@ where (mentor.email, mentee.email) in (
 
 with new_questions as (
   insert into public.questions (title, body, topic, created_at) values
-    ('Should I be applying for internships in first year, or is that a waste of time?', '',
+    ('Should I be applying for internships in second year, or is that too early?', '',
      'careers', now() - interval '2 hours'),
-    ('Is it normal to feel behind in ENGGEN 131 if I''ve never coded before?',
-     'Everyone in my lab seems to know C already and I''m still confused by pointers.',
+    ('Is it normal to feel behind in SOFTENG 281 if I only started coding last year?',
+     'Everyone else in SoftEng seems to have been coding for years and I''m still confused by classes.',
      'courses', now() - interval '2 days'),
     ('I commute and don''t really know anyone yet. How did you make friends?', '',
      'uni-life', now() - interval '3 days')
@@ -36,9 +36,9 @@ insert into public.answers (question_id, member_id, shown_name, body, created_at
 select q.id, m.id, m.display_name, a.body, now() - interval '1 day'
 from (values
   ('Is it normal%', 'mentor2@aucklanduni.ac.nz',
-   'Completely normal. Go to the drop-in help sessions, they get the pointer question every week.'),
+   'Completely normal. Ask for help in the labs, they get that question every week.'),
   ('Is it normal%', 'mentor1@aucklanduni.ac.nz',
-   'Draw memory as boxes and arrows on paper every time you see a *. It feels slow but it works.'),
+   'Sketch the classes and how they talk to each other before you write any code. It feels slow but it works.'),
   ('I commute%', 'mentor1@aucklanduni.ac.nz',
    'Sit with the same people in labs for three weeks in a row. That was honestly it for me.')
 ) as a (title, email, body)
