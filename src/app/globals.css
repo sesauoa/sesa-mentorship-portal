@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-navy: #31455b;
+  --color-navy-deep: #26374a;
+  --color-ink: #10202c;
+  --color-teal: #50beab;
+  --color-teal-dark: #1f4f47;
+  --color-teal-soft: #ddf2ee;
+  --color-mint: #76c6b1;
+  --color-sun: #f6c85f;
+  --color-sun-dark: #3a2c05;
+  --color-paper: #f6f8fa;
+  --color-line: #dce3e9;
+  --color-muted: #4a5d70;
+  --color-mist: #d4dee8;
+}
+
+@layer base {
+  body {
+    @apply bg-navy font-sans text-white;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold tracking-tight;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+}
+
+/* The sticker look from the website redesign. */
+@layer components {
+  /* The top-right corner is really cut off, so whatever is behind shows through.
+     Set the colour with --fill, not a background, or the corner fills back in. */
+  .sticker {
+    @apply relative border-4 border-transparent font-extrabold;
+    --cut: 16px;
+    isolation: isolate;
+    border-top-right-radius: 0 !important;
+    filter: drop-shadow(0 4px 5px rgb(8 15 24 / 0.28));
+    transition: transform 0.25s cubic-bezier(0.3, 1.7, 0.5, 1);
+  }
+  .sticker:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.04);
+  }
+  /* The sticker itself: colour, outline (--edge), and the outline across the cut. */
+  .sticker::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+    border: 4px solid transparent;
+    border-radius: inherit;
+    background:
+      linear-gradient(225deg, var(--edge, white) calc(var(--cut) * 0.7071 + 4px), transparent 0)
+        border-box,
+      linear-gradient(var(--fill, white), var(--fill, white)) padding-box,
+      linear-gradient(var(--edge, white), var(--edge, white)) border-box;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  /* The folded-over flap, tucked just inside the outline. */
+  .sticker::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(var(--cut) - 2px);
+    height: calc(var(--cut) - 2px);
+    border-bottom-left-radius: 4px;
+    background: #cfd8e0;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  /* The current page's link: same shape, dark outline instead of white. */
+  .sticker[aria-current="page"] {
+    --edge: var(--color-navy-deep);
+  }
+  .btn {
+    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-[14px] px-6 text-lg text-ink disabled:opacity-60;
+    --fill: var(--color-teal);
+  }
+  .card {
+    @apply rounded-[22px] bg-white p-6 text-navy-deep;
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 10px 20px rgb(38 55 74 / 0.08);
+  }
+  .chip {
+    @apply inline-block self-start rounded-full border-4 border-white px-3.5 py-1 text-[15px] font-extrabold;
+    box-shadow: 0 6px 12px rgb(15 25 38 / 0.15);
+  }
+  .field {
+    @apply w-full rounded-[14px] border-3 border-navy-deep bg-white px-4 py-3 text-navy-deep;
+    box-shadow: 0 4px 0 var(--color-navy-deep);
+  }
+  .highlight {
+    @apply inline-block rounded-[20px] border-[6px] border-white bg-teal px-[0.22em] pb-[0.06em] text-ink;
+    box-shadow: 0 10px 0 rgb(8 15 24 / 0.35);
+    transform: rotate(-1.5deg);
+  }
+  .link {
+    @apply decoration-teal decoration-2 underline-offset-4 hover:underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
+    transition: none;
+  }
+}
